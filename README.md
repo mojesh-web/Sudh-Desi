@@ -38,3 +38,16 @@ Stock uses literal Delivered Qnty, not Count of Pack. Review unit discrepancies 
 ## Tests
 
 Nine unit tests cover word ordering, aliases, spelling, generic-word false positives, pack conversion, piece weight, invalid values and ambiguous or incompatible packs. The Windows-compatible implementation was tested in a Python environment on Linux; direct Windows execution has not been verified.
+
+## Interactive Streamlit dashboard
+
+Run locally from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in the terminal (usually http://localhost:8501). Choose **Upload Excel files** or **Try sample data**, then click **Run catalogue update**. The dashboard provides KPI cards, outcome and similarity charts, before/after pricing and stock tables, exception filters, searchable audit records and downloads of both generated workbooks. Sample data is fictional. Actual uploads are processed using temporary local files, with outputs retained in the current Streamlit session. Use a trusted local instance for company data; no input or output workbooks are tracked by Git.
+
+Ambiguous matches remain unchanged and must be resolved outside the dashboard. This is a local application, not a deployed public service. Dashboard browser execution has not yet been independently verified.
